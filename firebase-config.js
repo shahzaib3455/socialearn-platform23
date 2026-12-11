@@ -1,5 +1,5 @@
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyD5pouA4sOslDUzgpvMm4S--0Sa-ivZYYk",
   authDomain: "socialearn-60ea5.firebaseapp.com",
   projectId: "socialearn-60ea5",
