@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SocialEarn - Social & Rewards</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fb;color:#18243a}
+header{background:#172f55;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:bold}
+.logo span{color:#42d6a4}
+header button,.primary{background:#20bd8b;color:white;border:0;padding:11px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
+.container{max-width:1050px;margin:25px auto;padding:0 15px}
+.hero{background:linear-gradient(120deg,#17365f,#247b91);color:white;padding:30px;border-radius:17px;margin-bottom:22px}
+.hero h1{font-size:28px;margin-bottom:12px}
+.hero p{line-height:1.6;color:#e3efff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.card{background:white;padding:19px;border-radius:13px;box-shadow:0 3px 15px #18243a0c}
+.stat{font-size:23px;font-weight:bold;color:#168c70;margin-top:9px}
+nav{display:flex;gap:8px;overflow:auto;margin-bottom:18px}
+nav button{border:0;background:white;padding:12px 17px;border-radius:9px;cursor:pointer;white-space:nowrap}
+nav button.active{background:#17365f;color:white}
+.section{display:none}
+.section.active{display:block}
+h2{font-size:21px;margin-bottom:15px}
+.post,.task{margin-bottom:13px}
+.muted{color:#748096;font-size:13px;margin:8px 0}
+.post p{line-height:1.6;margin:12px 0}
+.actions{display:flex;gap:15px;margin-top:12px}
+.actions button{border:0;background:#eef3fa;padding:9px 13px;border-radius:8px;cursor:pointer}
+.task{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.task p{font-size:14px;color:#748096;margin-top:7px}
+.reward{color:#15966e;font-weight:bold;margin-bottom:9px}
+.task button{background:#17365f;color:white;border:0;border-radius:8px;padding:10px;cursor:pointer}
+.profile{text-align:center;padding:30px}
+.avatar{font-size:45px;margin-bottom:10px}
+footer{text-align:center;padding:25px;color:#7b8798;font-size:13px}
+@media(max-width:500px){.stats{grid-template-columns:1fr}.hero h1{font-size:23px}.task{align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">Social<span>Earn</span></div>
+ <button onclick="showTab('profile')">My Profile</button>
+</header>
+
+<div class="container">
+
+<div class="hero">
+ <h1>Welcome to SocialEarn!</h1>
+ <p>Connect with people, share your posts, discover tasks and collect rewards.</p>
+ <br>
+ <button class="primary" onclick="showTab('tasks')">Explore Tasks</button>
+</div>
+
+<div class="stats">
+ <div class="card">My Points<div class="stat" id="points">0</div></div>
+ <div class="card">Completed Tasks<div class="stat" id="completed">0</div></div>
+ <div class="card">My Posts<div class="stat">0</div></div>
+</div>
+
+<nav>
+ <button class="active" onclick="showTab('home',this)">Home</button>
+ <button onclick="showTab('tasks',this)">Earning Tasks</button>
+ <button onclick="showTab('wallet',this)">Wallet</button>
+ <button onclick="showTab('profile',this)">Profile</button>
+</nav>
+
+<section id="home" class="section active">
+ <h2>Social Feed</h2>
+ <div class="card post">
+  <b>🌟 SocialEarn Community</b>
+  <div class="muted">Welcome post</div>
+  <p>Welcome to our new community! Connect with others and discover new opportunities.</p>
+  <div class="actions">
+   <button onclick="likePost(this)">♡ Like</button>
+   <button onclick="alert('Comments feature coming soon!')">Comment</button>
+  </div>
+ </div>
+ <div class="card post">
+  <b>🚀 Community Updates</b>
+  <div class="muted">SocialEarn Team</div>
+  <p>Share useful content, be respectful and help grow our community.</p>
+  <div class="actions">
+   <button onclick="likePost(this)">♡ Like</button>
+   <button onclick="alert('Comments feature coming soon!')">Comment</button>
+  </div>
+ </div>
+</section>
+
+<section id="tasks" class="section">
+ <h2>Available Tasks</h2>
+ <div class="card task">
+  <div><b>📺 YouTube Community Task</b><p>Sample task for demonstration</p></div>
+  <div><div class="reward">+10 Points</div>
+  <button onclick="completeTask(this,10)">Try Task</button></div>
+ </div>
+ <div class="card task">
+  <div><b>📢 Social Sharing Task</b><p>Sample task for demonstration</p></div>
+  <div><div class="reward">+20 Points</div>
+  <button onclick="completeTask(this,20)">Try Task</button></div>
+ </div>
+ <div class="card task">
+  <div><b>💬 Community Task</b><p>Sample task for demonstration</p></div>
+  <div><div class="reward">+15 Points</div>
+  <button onclick="completeTask(this,15)">Try Task</button></div>
+ </div>
+ <p class="muted">Demo only: these points have no cash value.</p>
+</section>
+
+<section id="wallet" class="section">
+ <h2>My Wallet</h2>
+ <div class="card">
+  <p>Available Demo Points</p>
+  <div class="stat" id="walletPoints">0</div>
+  <br>
+  <button class="primary" onclick="alert('Real withdrawals will be added after secure backend setup.')">Withdraw</button>
+  <p class="muted">Demo wallet only. No real money is stored.</p>
+ </div>
+</section>
+
+<section id="profile" class="section">
+ <div class="card profile">
+  <div class="avatar">👤</div>
+  <h2>My Profile</h2>
+  <p>SocialEarn Member</p>
+  <p class="muted">Your social profile will be available after account setup.</p>
+ </div>
+</section>
+
+</div>
+
+<footer>© 2026 SocialEarn | Connect • Share • Earn</footer>
+
+<script>
+let points=0;
+let completed=0;
+
+function showTab(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else document.querySelectorAll('nav button')[3].classList.add('active');
+}
+
+function completeTask(btn,reward){
+ if(btn.disabled)return;
+ btn.disabled=true;
+ btn.textContent='Completed';
+ points+=reward;
+ completed++;
+ document.getElementById('points').textContent=points;
+ document.getElementById('walletPoints').textContent=points;
+ document.getElementById('completed').textContent=completed;
+}
+
+function likePost(btn){
+ if(btn.dataset.liked)return;
+ btn.dataset.liked='yes';
+ btn.textContent='♥ Liked';
+}
+</script>
+
+</body>
+  </html>
+  
